@@ -26,7 +26,7 @@ jobs:
       - run: npm ci
 
       - name: Run storydiff
-        uses: fazulk/storydiff@main
+        uses: fazulk/storydiff@v0.1.0
         with:
           storybook-build-cmd: npm run build-storybook
           create-check-run: "true"
