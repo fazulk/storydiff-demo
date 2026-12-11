@@ -26,9 +26,15 @@ jobs:
       - run: npm ci
 
       - name: Run storydiff
-        uses: fazulk/storydiff@v0.1.0
+        uses: fazulk/storydiff@v0.1.1
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
         with:
           storybook-build-cmd: npm run build-storybook
+          store: s3://storydiff-demo/ci
+          s3-endpoint: https://a6bc59205f4534a0479a40994c9ddf3e.r2.cloudflarestorage.com
+          s3-region: auto
           create-check-run: "true"
           comment-on-pr: "true"
           upload-report: "true"
